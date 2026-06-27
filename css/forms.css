@@ -1,0 +1,124 @@
+/* ============================================================
+   forms.css — Form & Wizard Styles
+   ============================================================ */
+
+/* ── Form Wrapper ── */
+.form-page { max-width: 760px; margin: 0 auto; }
+
+/* ── Step Progress ── */
+.step-progress {
+  display: flex; align-items: center; margin-bottom: var(--space-2xl);
+  position: relative;
+}
+.step-progress::before {
+  content: ''; position: absolute; top: 20px; left: 0; right: 0; height: 2px;
+  background: var(--border-color); z-index: 0;
+}
+.step-progress-fill {
+  position: absolute; top: 20px; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--color-purple), var(--color-orange));
+  z-index: 1; transition: width var(--transition-slow);
+}
+.step-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-sm); z-index: 2; cursor: pointer;
+}
+.step-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-card); border: 2px solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700; font-family: var(--font-heading);
+  transition: all var(--transition-base); color: var(--text-muted);
+}
+.step-item.active .step-circle   { background: var(--color-purple); border-color: var(--color-purple); color: white; box-shadow: var(--shadow-purple); }
+.step-item.done .step-circle     { background: var(--color-orange); border-color: var(--color-orange); color: white; }
+.step-item.active .step-circle i, .step-item.done .step-circle i { display: block; }
+.step-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-align: center; }
+.step-item.active .step-label { color: var(--color-purple-light); }
+.step-item.done .step-label   { color: var(--color-orange); }
+
+/* ── Form Step Panel ── */
+.form-step { display: none; animation: fadeInUp 0.4s ease forwards; }
+.form-step.active { display: block; }
+
+/* ── Form Groups ── */
+.form-group { margin-bottom: var(--space-lg); }
+.form-label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  color: var(--text-secondary); margin-bottom: var(--space-sm);
+}
+.form-label .required { color: var(--color-orange); margin-left: 3px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-size: 0.9rem; font-family: var(--font-body);
+  transition: all var(--transition-base);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--color-purple-mid); outline: none;
+  background: rgba(106,13,173,0.06); box-shadow: 0 0 0 3px rgba(106,13,173,0.12);
+}
+.form-input.error, .form-select.error, .form-textarea.error { border-color: #f87171; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--bg-card); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; }
+.form-error-msg { font-size: 0.75rem; color: #f87171; margin-top: 5px; display: none; }
+.form-error-msg.show { display: block; }
+
+/* ── Field Labels Row ── */
+.field-labels-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.field-label-row {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: 0.55rem 1rem; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-color); border-radius: var(--radius-md);
+}
+.field-label-row .field-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(106,13,173,0.2); color: var(--color-purple-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+}
+.field-label-row input { flex: 1; font-size: 0.88rem; }
+
+/* ── Color Picker Row ── */
+.color-options { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.color-option {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  border: 3px solid transparent; transition: all var(--transition-fast);
+}
+.color-option:hover, .color-option.selected { border-color: white; transform: scale(1.15); }
+
+/* ── Form Nav Buttons ── */
+.form-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: var(--space-xl); padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── Preview Panel ── */
+.preview-panel {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.preview-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.88rem;
+}
+.preview-row:last-child { border-bottom: none; }
+.preview-row .preview-key   { color: var(--text-muted); font-weight: 500; }
+.preview-row .preview-value { color: var(--text-primary); font-weight: 600; font-family: var(--font-heading); }
+
+/* ── Test Fetch Area ── */
+.test-fetch-area {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); padding: var(--space-md);
+  margin-top: var(--space-md); min-height: 80px;
+  display: flex; align-items: center; justify-content: center;
+}
+.test-fetch-success { color: #4ade80; font-size: 0.88rem; }
+.test-fetch-error   { color: #f87171; font-size: 0.88rem; }

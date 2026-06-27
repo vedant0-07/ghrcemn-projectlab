@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel — GHRCEMN ETC Project Lab B-313">
+  <title>Admin Panel — GHRCEMN ETC Project Lab</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .admin-grid { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-xl); align-items: start; }
+    .admin-sidebar { position: sticky; top: calc(var(--navbar-height) + 20px); }
+    .admin-nav { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; }
+    .admin-nav-item {
+      display: flex; align-items: center; gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg); font-size: 0.88rem; font-weight: 500;
+      color: var(--text-muted); cursor: pointer; transition: all var(--transition-base);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .admin-nav-item:last-child { border-bottom: none; }
+    .admin-nav-item:hover  { background: rgba(106,13,173,0.1); color: var(--color-white); }
+    .admin-nav-item.active { background: rgba(106,13,173,0.2); color: var(--color-purple-light); border-left: 3px solid var(--color-purple); }
+    .admin-nav-item i { width: 18px; text-align: center; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; animation: fadeInUp 0.4s ease; }
+    .admin-panel-header { margin-bottom: var(--space-lg); }
+    .admin-panel-header h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .admin-panel-header p  { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Students table */
+    .students-table-wrap { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; margin-top: var(--space-lg); }
+    .students-table-wrap table { width: 100%; border-collapse: collapse; }
+    .students-table-wrap thead tr { background: rgba(106,13,173,0.1); border-bottom: 1px solid var(--border-color); }
+    .students-table-wrap th { padding: 0.75rem var(--space-md); text-align: left; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .students-table-wrap tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background var(--transition-fast); }
+    .students-table-wrap tbody tr:last-child { border-bottom: none; }
+    .students-table-wrap tbody tr:hover { background: rgba(106,13,173,0.06); }
+    .students-table-wrap td { padding: 0.75rem var(--space-md); font-size: 0.85rem; vertical-align: middle; }
+
+    /* Register form */
+    .register-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+
+    /* Channels table */
+    .ch-name { font-weight: 600; }
+    .ch-id   { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Info box */
+    .info-box {
+      background: rgba(106,13,173,0.08); border: 1px solid rgba(106,13,173,0.25);
+      border-radius: var(--radius-md); padding: var(--space-md);
+      font-size: 0.82rem; color: var(--text-muted); margin-bottom: var(--space-lg);
+    }
+    .info-box i { color: var(--color-purple-light); margin-right: 6px; }
+
+    @media (max-width: 768px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .admin-sidebar { position: static; }
+      .register-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="admin">
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo">
+          <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" onerror="this.parentElement.innerHTML='<span style=\'font-weight:900;\'>GH</span>'">
+        </div>
+        <div class="navbar-brand-text">
+          <span class="brand-title">GHRCEMN</span>
+          <span class="brand-sub">ETC Project Lab · B-313</span>
+        </div>
+      </a>
+      <div class="navbar-menu">
+        <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+        <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+        <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="admin.html"     class="nav-link active" id="nav-admin-link"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="navbar-cta" style="gap:var(--space-sm)">
+        <span id="nav-user-label" class="badge badge-purple" style="display:none"></span>
+        <button id="nav-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        <a href="login.html" id="nav-login-btn" class="btn btn-primary btn-sm" style="display:none"><i class="fas fa-sign-in-alt"></i> Login</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+    <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+    <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+    <a href="admin.html"     class="nav-link"><i class="fas fa-shield-alt"></i> Admin</a>
+    <div class="mobile-menu-cta"><button class="btn btn-danger" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Admin Panel</span></div>
+          <h1><i class="fas fa-shield-alt" style="color:var(--color-orange)"></i> <span class="gradient-text">Admin Panel</span></h1>
+          <p>Lab Incharge Control Center — Manage students, projects, and lab operations</p>
+        </div>
+      </div>
+
+      <section class="section-sm">
+        <div class="container">
+          <div class="admin-grid">
+            <!-- Sidebar -->
+            <div class="admin-sidebar">
+              <div class="admin-nav">
+                <div class="admin-nav-item active" onclick="showPanel('students','this')" id="nav-students">
+                  <i class="fas fa-user-plus"></i> Register Student
+                </div>
+                <div class="admin-nav-item" onclick="showPanel('create-login','this')" id="nav-create-login">
+                  <i class="fas fa-key"></i> Create Login
+                </div>
+                <div class="admin-nav-item" onclick="showPanel('students-list','this')" id="nav-students-list">
+                  <i class="fas fa-users"></i> All Students
+                </div>
+                <div class="admin-nav-item" onclick="showPanel('channels','this')" id="nav-channels">
+                  <i class="fas fa-broadcast-tower"></i> Manage Projects
+                </div>
+                <div class="admin-nav-item" onclick="showPanel('stats','this')" id="nav-stats">
+                  <i class="fas fa-chart-bar"></i> Lab Stats
+                </div>
+              </div>
+            </div>
+
+            <!-- Panels -->
+            <div>
+              <!-- Register Student -->
+              <div class="admin-panel active" id="panel-students">
+                <div class="admin-panel-header">
+                  <h2><i class="fas fa-user-plus" style="color:var(--color-orange)"></i> Register New Student</h2>
+                  <p>Fill in student details and create their login credentials for the lab portal.</p>
+                </div>
+                <!-- Success Credential Card (shown after registration) -->
+                <div id="cred-card" style="display:none; background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.3); border-radius:var(--radius-lg); padding:var(--space-lg); margin-bottom:var(--space-lg)">
+                  <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md)">
+                    <i class="fas fa-check-circle" style="color:#4ade80; font-size:1.3rem"></i>
+                    <strong style="color:#4ade80">Student Registered Successfully!</strong>
+                  </div>
+                  <p style="font-size:.82rem; color:var(--text-muted); margin-bottom:var(--space-md)">Share these login credentials with the student:</p>
+                  <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-md); font-family:monospace; font-size:.88rem">
+                    <div style="margin-bottom:8px"><span style="color:var(--text-muted)">Name: </span><strong id="cred-name" style="color:var(--color-white)"></strong></div>
+                    <div style="margin-bottom:8px"><span style="color:var(--text-muted)">Email: </span><strong id="cred-email" style="color:var(--color-purple-light)"></strong></div>
+                    <div><span style="color:var(--text-muted)">Password: </span><strong id="cred-pass" style="color:var(--color-orange)"></strong></div>
+                  </div>
+                  <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md)">
+                    <button class="btn btn-outline btn-sm" onclick="copyCreds()"><i class="fas fa-copy"></i> Copy Credentials</button>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('cred-card').style.display='none'"><i class="fas fa-times"></i> Dismiss</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="register-grid">
+                      <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="Student Full Name" required>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Email <span class="required">*</span></label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="student@example.com" required>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Password <span class="required">*</span></label>
+                        <input type="text" id="reg-password" class="form-input" placeholder="Min 6 characters" required minlength="6">
+                        <div class="form-hint">Will be shared with student for login</div>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Semester <span class="required">*</span></label>
+                        <select id="reg-sem" class="form-select" required>
+                          <option value="">Select Semester</option>
+                          <option value="I">Semester I</option>
+                          <option value="II">Semester II</option>
+                          <option value="III">Semester III</option>
+                          <option value="IV">Semester IV</option>
+                          <option value="V">Semester V</option>
+                          <option value="VI">Semester VI</option>
+                          <option value="VII">Semester VII</option>
+                          <option value="VIII">Semester VIII</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Year</label>
+                        <select id="reg-year" class="form-select">
+                          <option value="">Select Year</option>
+                          <option value="FY">First Year</option>
+                          <option value="SY">Second Year</option>
+                          <option value="TY">Third Year</option>
+                          <option value="LY">Fourth Year</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Roll No. <span class="required">*</span></label>
+                        <input type="text" id="reg-rollno" class="form-input" placeholder="e.g. ETC001" required>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">University / Institution Reg. No.</label>
+                        <input type="text" id="reg-regno" class="form-input" placeholder="e.g. RTMNU2024001">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Batch / Group</label>
+                        <input type="text" id="reg-batch" class="form-input" placeholder="e.g. 2024-25 Group A">
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:var(--space-md); margin-top:var(--space-md)">
+                      <button type="submit" class="btn btn-accent" id="reg-btn">
+                        <i class="fas fa-user-plus"></i> Register &amp; Create Login
+                      </button>
+                      <button type="reset" class="btn btn-outline" onclick="document.getElementById('cred-card').style.display='none'">
+                        <i class="fas fa-undo"></i> Clear
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Create Login Only (quick credential generator) -->
+              <div class="admin-panel" id="panel-create-login">
+                <div class="admin-panel-header">
+                  <h2><i class="fas fa-key" style="color:var(--color-orange)"></i> Create Student Login</h2>
+                  <p>Quickly create login credentials for an already-registered student, or a new student with minimal info.</p>
+                </div>
+                <div class="info-box">
+                  <i class="fas fa-info-circle"></i>
+                  This creates a Firebase login account. Share the <strong>Email</strong> and <strong>Password</strong> with the student so they can login at <strong>login.html</strong>.
+                </div>
+                <!-- Quick Credential Card -->
+                <div id="quick-cred-card" style="display:none; background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.3); border-radius:var(--radius-lg); padding:var(--space-lg); margin-bottom:var(--space-lg)">
+                  <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md)">
+                    <i class="fas fa-check-circle" style="color:#4ade80; font-size:1.3rem"></i>
+                    <strong style="color:#4ade80">Login Created Successfully!</strong>
+                  </div>
+                  <p style="font-size:.82rem; color:var(--text-muted); margin-bottom:var(--space-md)">Send these details to the student:</p>
+                  <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-md)">
+                    <div style="margin-bottom:10px; font-size:.9rem"><span style="color:var(--text-muted)">Student: </span><strong id="qc-name"></strong></div>
+                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:var(--space-sm)">
+                      <div>
+                        <div style="font-size:.72rem; color:var(--text-muted); margin-bottom:2px">LOGIN EMAIL</div>
+                        <code id="qc-email" style="color:var(--color-purple-light); font-size:.9rem; word-break:break-all"></code>
+                      </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:var(--space-sm)">
+                      <div>
+                        <div style="font-size:.72rem; color:var(--text-muted); margin-bottom:2px">PASSWORD</div>
+                        <code id="qc-pass" style="color:var(--color-orange); font-size:1.1rem; letter-spacing:2px"></code>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-md); flex-wrap:wrap">
+                    <button class="btn btn-accent btn-sm" onclick="copyQuickCreds()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('quick-cred-card').style.display='none'"><i class="fas fa-times"></i> Dismiss</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <form id="quick-login-form" onsubmit="handleQuickLogin(event)">
+                    <div class="register-grid">
+                      <div class="form-group">
+                        <label class="form-label">Student Full Name <span class="required">*</span></label>
+                        <input type="text" id="ql-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Roll No. <span class="required">*</span></label>
+                        <input type="text" id="ql-rollno" class="form-input" placeholder="e.g. ETC2024001" required>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Login Email <span class="required">*</span></label>
+                        <input type="email" id="ql-email" class="form-input" placeholder="student@ghrcemn.ac.in" required>
+                        <div class="form-hint">Student will use this email to login</div>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Password <span class="required">*</span></label>
+                        <input type="text" id="ql-password" class="form-input" placeholder="Min 6 characters" required minlength="6">
+                        <div class="form-hint">Set a password to share with student</div>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Semester</label>
+                        <select id="ql-sem" class="form-select">
+                          <option value="">Select Semester</option>
+                          <option>I</option><option>II</option><option>III</option>
+                          <option>IV</option><option>V</option><option>VI</option>
+                          <option>VII</option><option>VIII</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Batch</label>
+                        <input type="text" id="ql-batch" class="form-input" placeholder="e.g. 2024-25 Group B">
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:var(--space-md); margin-top:var(--space-md); flex-wrap:wrap">
+                      <button type="submit" class="btn btn-accent" id="ql-btn">
+                        <i class="fas fa-key"></i> Create Login
+                      </button>
+                      <button type="reset" class="btn btn-outline" onclick="document.getElementById('quick-cred-card').style.display='none'">
+                        <i class="fas fa-undo"></i> Clear
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Students List -->
+              <div class="admin-panel" id="panel-students-list">
+                <div class="admin-panel-header">
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-md)">
+                    <div>
+                      <h2><i class="fas fa-users" style="color:var(--color-orange)"></i> All Registered Students</h2>
+                      <p>View and manage all student accounts</p>
+                    </div>
+                    <button class="btn btn-accent btn-sm" onclick="downloadStudentsCSV()">
+                      <i class="fas fa-file-csv"></i> Download Student Data (CSV)
+                    </button>
+                  </div>
+                </div>
+                <div class="students-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Roll No.</th>
+                        <th>Reg. No.</th>
+                        <th>Sem</th>
+                        <th>Year</th>
+                        <th>Batch</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="students-tbody">
+                      <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:2rem"><i class="fas fa-spinner fa-spin"></i> Loading students…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Manage Channels -->
+              <div class="admin-panel" id="panel-channels">
+                <div class="admin-panel-header">
+                  <h2><i class="fas fa-broadcast-tower" style="color:var(--color-orange)"></i> Manage All Projects</h2>
+                  <p>View and delete any project channel in the lab</p>
+                </div>
+                <div class="students-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Project</th>
+                        <th>Channel ID</th>
+                        <th>Fields</th>
+                        <th>Batch</th>
+                        <th>Added By</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="channels-tbody">
+                      <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem"><i class="fas fa-spinner fa-spin"></i> Loading projects…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Stats -->
+              <div class="admin-panel" id="panel-stats">
+                <div class="admin-panel-header">
+                  <h2><i class="fas fa-chart-bar" style="color:var(--color-orange)"></i> Lab Statistics</h2>
+                  <p>Overview of lab activities</p>
+                </div>
+                <div class="stats-bar" id="admin-stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-card-icon purple"><i class="fas fa-users"></i></div>
+                    <div class="stat-card-info"><div class="stat-label">Total Students</div><div class="stat-value" id="st-students">—</div></div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-card-icon orange"><i class="fas fa-broadcast-tower"></i></div>
+                    <div class="stat-card-info"><div class="stat-label">Total Projects</div><div class="stat-value" id="st-channels">—</div></div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-card-icon green"><i class="fas fa-signal"></i></div>
+                    <div class="stat-card-info"><div class="stat-label">Active</div><div class="stat-value" id="st-active">—</div></div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-card-icon blue"><i class="fas fa-layer-group"></i></div>
+                    <div class="stat-card-info"><div class="stat-label">Total Fields</div><div class="stat-value" id="st-fields">—</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none; padding-top:0">
+          <span>© 2026 ETC Department GHRCEMN | Project Lab — Room No. B-313</span>
+          <span>Developed by Vedant Khorgade</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast-container"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    function escH(s) { return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+    // ── Panel Navigation ──────────────────────────────────────
+    function showPanel(id, el) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(`panel-${id}`)?.classList.add('active');
+      // Highlight correct nav item
+      const navEl = el ? (typeof el === 'string' ? document.querySelector(`[onclick*="'${id}'"]`) : el) : null;
+      navEl?.classList.add('active');
+      if (id === 'students-list') loadStudents();
+      if (id === 'channels')      loadChannelsAdmin();
+      if (id === 'stats')         loadStats();
+    }
+
+    // ── Register Student (full form) ───────────────────────────
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reg-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating…';
+      const data = {
+        name:     document.getElementById('reg-name').value.trim(),
+        email:    document.getElementById('reg-email').value.trim(),
+        password: document.getElementById('reg-password').value,
+        sem:      document.getElementById('reg-sem').value,
+        year:     document.getElementById('reg-year').value,
+        rollNo:   document.getElementById('reg-rollno').value.trim(),
+        regNo:    document.getElementById('reg-regno').value.trim(),
+        batch:    document.getElementById('reg-batch').value.trim()
+      };
+      try {
+        await createStudentAccount(data);
+        // Show credential card
+        document.getElementById('cred-name').textContent  = data.name;
+        document.getElementById('cred-email').textContent = data.email;
+        document.getElementById('cred-pass').textContent  = data.password;
+        document.getElementById('cred-card').style.display = 'block';
+        document.getElementById('register-form').reset();
+        showToast(`✅ "${data.name}" registered! Share credentials shown above.`, 'success');
+      } catch (err) {
+        let msg = err.message;
+        if (err.code === 'auth/email-already-in-use') msg = 'This email is already registered.';
+        if (err.code === 'auth/weak-password')        msg = 'Password must be at least 6 characters.';
+        showToast(msg, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Register & Create Login';
+      }
+    }
+
+    // ── Quick Login Creator ────────────────────────────────────
+    async function handleQuickLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('ql-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating…';
+      const data = {
+        name:     document.getElementById('ql-name').value.trim(),
+        email:    document.getElementById('ql-email').value.trim(),
+        password: document.getElementById('ql-password').value,
+        sem:      document.getElementById('ql-sem').value,
+        rollNo:   document.getElementById('ql-rollno').value.trim(),
+        batch:    document.getElementById('ql-batch').value.trim()
+      };
+      try {
+        await createStudentAccount(data);
+        // Show credential card
+        document.getElementById('qc-name').textContent  = data.name;
+        document.getElementById('qc-email').textContent = data.email;
+        document.getElementById('qc-pass').textContent  = data.password;
+        document.getElementById('quick-cred-card').style.display = 'block';
+        document.getElementById('quick-login-form').reset();
+        showToast('✅ Login created! Share the credentials above.', 'success');
+      } catch (err) {
+        let msg = err.message;
+        if (err.code === 'auth/email-already-in-use') msg = 'This email is already registered.';
+        if (err.code === 'auth/weak-password')        msg = 'Password must be at least 6 characters.';
+        showToast(msg, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-key"></i> Create Login';
+      }
+    }
+
+    // ── Copy Credentials to Clipboard ─────────────────────────
+    function copyCreds() {
+      const text = `GHRCEMN ETC Project Lab — Student Login\nName: ${document.getElementById('cred-name').textContent}\nEmail: ${document.getElementById('cred-email').textContent}\nPassword: ${document.getElementById('cred-pass').textContent}\nLogin at: ${location.origin}/login.html`;
+      navigator.clipboard.writeText(text).then(() => showToast('Credentials copied!', 'success'));
+    }
+    function copyQuickCreds() {
+      const text = `GHRCEMN ETC Project Lab — Student Login\nName: ${document.getElementById('qc-name').textContent}\nEmail: ${document.getElementById('qc-email').textContent}\nPassword: ${document.getElementById('qc-pass').textContent}\nLogin at: ${location.origin}/login.html`;
+      navigator.clipboard.writeText(text).then(() => showToast('Credentials copied!', 'success'));
+    }
+
+    // ── Download Students as CSV (Excel-compatible) ────────────
+    async function downloadStudentsCSV() {
+      try {
+        const students = await getAllStudents();
+        if (!students.length) { showToast('No students to export', 'error'); return; }
+
+        const headers = ['#', 'Full Name', 'Email', 'Roll No.', 'Reg. No.', 'Semester', 'Year', 'Batch', 'UID'];
+        const rows = students.map((s, i) => [
+          i + 1,
+          s.name    || '',
+          s.email   || '',
+          s.rollNo  || '',
+          s.regNo   || '',
+          s.sem     || '',
+          s.year    || '',
+          s.batch   || '',
+          s.id      || ''
+        ]);
+
+        // Build CSV with BOM for Excel UTF-8 support
+        const csvContent = '\uFEFF' + [headers, ...rows]
+          .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\r\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        const date = new Date().toLocaleDateString('en-IN').replace(/\//g, '-');
+        a.href     = url;
+        a.download = `GHRCEMN-ETC-Students-${date}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`✅ Exported ${students.length} students to CSV`, 'success');
+      } catch (e) {
+        showToast('Export failed: ' + e.message, 'error');
+      }
+    }
+
+    // ── Load Students Table ───────────────────────────────────
+    async function loadStudents() {
+      const tbody = document.getElementById('students-tbody');
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:2rem; color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+      try {
+        const students = await getAllStudents();
+        if (!students.length) {
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:2rem; color:var(--text-muted)">No students registered yet</td></tr>';
+          return;
+        }
+        tbody.innerHTML = students.map((s, i) => `
+          <tr>
+            <td style="color:var(--text-muted)">${i+1}</td>
+            <td style="font-weight:600">${escH(s.name)}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted)">${escH(s.email)}</td>
+            <td><code style="color:var(--color-purple-light)">${escH(s.rollNo||'—')}</code></td>
+            <td style="font-size:0.8rem">${escH(s.regNo||'—')}</td>
+            <td><span class="badge badge-purple">${escH(s.sem||'—')}</span></td>
+            <td style="font-size:0.8rem">${escH(s.year||'—')}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted)">${escH(s.batch||'—')}</td>
+            <td>
+              <button class="btn btn-danger btn-sm btn-icon" onclick="removeStudent('${s.id}','${escH(s.name)}')" title="Delete">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>`).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="9" style="color:#f87171; padding:1rem">${e.message}</td></tr>`;
+      }
+    }
+
+    async function removeStudent(uid, name) {
+      if (!confirm(`Remove student "${name}"? Their login will stop working.`)) return;
+      try {
+        await deleteStudent(uid);
+        showToast(`Student "${name}" removed`, 'info');
+        loadStudents();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    // ── Load Channels (Admin) ─────────────────────────────────
+    async function loadChannelsAdmin() {
+      const tbody = document.getElementById('channels-tbody');
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+      try {
+        const channels = await getAllChannels();
+        if (!channels.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--text-muted)">No projects yet</td></tr>';
+          return;
+        }
+        tbody.innerHTML = channels.map((ch, i) => `
+          <tr>
+            <td style="color:var(--text-muted)">${i+1}</td>
+            <td><div class="ch-name">${escH(ch.name)}</div><div class="ch-id">${escH(ch.description||'')}</div></td>
+            <td><code style="color:var(--color-purple-light); font-size:0.8rem">${escH(ch.channelId)}</code></td>
+            <td>${ch.fieldCount}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted)">${escH(ch.batch||'—')}</td>
+            <td style="font-size:0.8rem; color:var(--text-muted)">${escH(ch.addedByName||'—')}</td>
+            <td><span class="badge ${ch.status==='error'?'badge-danger':'badge-success'}">${ch.status==='error'?'Error':'Active'}</span></td>
+            <td>
+              <div style="display:flex; gap:4px">
+                <a href="channel-detail.html?id=${ch.id}" class="btn btn-primary btn-sm btn-icon" title="View"><i class="fas fa-eye"></i></a>
+                <button class="btn btn-danger btn-sm btn-icon" onclick="removeChannel('${ch.id}','${escH(ch.name)}')" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:#f87171; padding:1rem">${e.message}</td></tr>`;
+      }
+    }
+
+    async function removeChannel(id, name) {
+      if (!confirm(`Delete project "${name}"? This cannot be undone.`)) return;
+      try {
+        await deleteChannel(id);
+        showToast(`Project "${name}" deleted`, 'info');
+        loadChannelsAdmin();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    // ── Load Stats ────────────────────────────────────────────
+    async function loadStats() {
+      try {
+        const [students, stats] = await Promise.all([getAllStudents(), getStats()]);
+        document.getElementById('st-students').textContent = students.length;
+        document.getElementById('st-channels').textContent = stats.total;
+        document.getElementById('st-active').textContent   = stats.active;
+        document.getElementById('st-fields').textContent   = stats.fields;
+      } catch (e) { showToast('Could not load stats: ' + e.message, 'error'); }
+    }
+
+    // ── Auth Guard — Admin only ───────────────────────────────
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await requireAdmin();
+      if (!user) return;
+      initNavbar();
+    });
+  </script>
+</body>
+</html>

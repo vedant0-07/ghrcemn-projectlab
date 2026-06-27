@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GHRCEMN ETC Project Lab B-313 — IoT Dashboard for Electronics & Telecommunication Engineering projects.">
+  <title>GHRCEMN — ETC Project Lab B-313</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .hero-section { background:var(--grad-hero); padding:6rem 0 4rem; position:relative; overflow:hidden; min-height:100vh; display:flex; align-items:center; }
+    .hero-section::before { content:''; position:absolute; width:700px; height:700px; background:radial-gradient(circle,rgba(106,13,173,.3) 0%,transparent 65%); top:-200px; right:-200px; pointer-events:none; }
+    .hero-section::after  { content:''; position:absolute; width:500px; height:500px; background:radial-gradient(circle,rgba(255,107,0,.12) 0%,transparent 65%); bottom:-100px; left:-100px; pointer-events:none; }
+    .hero-content { position:relative; z-index:1; max-width:760px; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(106,13,173,.15); border:1px solid rgba(106,13,173,.35); border-radius:var(--radius-full); padding:6px 16px; font-size:.78rem; font-weight:600; color:var(--color-purple-light); margin-bottom:var(--space-lg); letter-spacing:.05em; text-transform:uppercase; }
+    .hero-title { font-size:clamp(2rem,5vw,3.2rem); font-weight:900; font-family:var(--font-heading); line-height:1.15; margin-bottom:var(--space-md); }
+    .hero-title .dept { color:var(--color-orange); }
+    .hero-subtitle { font-size:1.05rem; color:var(--text-muted); line-height:1.7; margin-bottom:var(--space-xl); max-width:600px; }
+    .hero-cta { display:flex; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-2xl); }
+    .hero-meta { display:flex; flex-direction:column; gap:8px; }
+    .hero-meta-item { display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--text-muted); }
+    .hero-meta-item i { color:var(--color-orange); width:18px; text-align:center; }
+    .hero-meta-item strong { color:var(--text-primary); }
+    .hero-visual { position:absolute; right:0; top:50%; transform:translateY(-50%); width:420px; height:420px; display:flex; align-items:center; justify-content:center; z-index:0; }
+    .hero-orbit { position:relative; width:340px; height:340px; border:1px dashed rgba(106,13,173,.25); border-radius:50%; animation:orbit-spin 18s linear infinite; }
+    @keyframes orbit-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .orbit-dot { position:absolute; width:10px; height:10px; border-radius:50%; background:var(--color-purple-light); top:-5px; left:50%; margin-left:-5px; box-shadow:0 0 10px var(--color-purple-light); }
+    .hero-center-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:120px; height:120px; background:rgba(106,13,173,.15); border:1px solid rgba(106,13,173,.35); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3rem; animation:pulse-icon 3s ease-in-out infinite; }
+    @keyframes pulse-icon { 0%,100%{box-shadow:0 0 0 0 rgba(106,13,173,.3)} 50%{box-shadow:0 0 0 20px rgba(106,13,173,0)} }
+    .hero-stats-section { background:rgba(0,0,0,.4); border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color); padding:var(--space-xl) 0; }
+    .hero-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-lg); }
+    .hero-stat { text-align:center; padding:var(--space-md); }
+    .hero-stat .num { font-size:2.2rem; font-weight:900; font-family:var(--font-heading); display:block; margin-bottom:4px; }
+    .hero-stat .lbl { font-size:.8rem; color:var(--text-muted); font-weight:500; }
+    .ticker-wrap { background:rgba(106,13,173,.08); border-top:1px solid rgba(106,13,173,.2); border-bottom:1px solid rgba(106,13,173,.2); padding:10px 0; overflow:hidden; }
+    .ticker-inner { display:flex; align-items:center; width:100%; overflow:hidden; }
+    .ticker-label { background:var(--color-purple); color:white; padding:4px 12px; font-size:.72rem; font-weight:700; border-radius:0 var(--radius-sm) var(--radius-sm) 0; display:inline-flex; align-items:center; gap:6px; flex-shrink:0; letter-spacing:.05em; text-transform:uppercase; margin-right:var(--space-md); }
+    .ticker-content { white-space:nowrap; font-size:.82rem; color:var(--text-muted); animation:ticker-scroll 40s linear infinite; }
+    @keyframes ticker-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .quick-nav-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:var(--space-lg); }
+    .quick-nav-card { background:var(--grad-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:var(--space-xl); text-align:center; text-decoration:none; color:var(--text-primary); transition:all var(--transition-base); display:block; }
+    .quick-nav-card:hover { border-color:rgba(106,13,173,.5); transform:translateY(-5px); box-shadow:var(--shadow-purple); }
+    .qn-icon { font-size:2.2rem; margin-bottom:var(--space-md); }
+    .qn-title { font-size:1rem; font-weight:700; margin-bottom:4px; }
+    .qn-desc  { font-size:.78rem; color:var(--text-muted); }
+    .qn-arrow { margin-top:var(--space-md); color:var(--color-orange); font-size:.8rem; }
+  </style>
+</head>
+<body data-page="home">
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo">
+          <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" onerror="this.parentElement.innerHTML='<span style=\'font-weight:900;\'>GH</span>'">
+        </div>
+        <div class="navbar-brand-text">
+          <span class="brand-title">GHRCEMN</span>
+          <span class="brand-sub">ETC Project Lab · B-313</span>
+        </div>
+      </a>
+      <div class="navbar-menu">
+        <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+        <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+        <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="admin.html"     class="nav-link" id="nav-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="navbar-cta" style="gap:var(--space-sm)">
+        <span id="nav-user-label" class="badge badge-purple" style="display:none"></span>
+        <a href="add-channel.html" id="nav-add-project" class="btn btn-accent btn-sm" style="display:none"><i class="fas fa-plus"></i> Add Project</a>
+        <button id="nav-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i></button>
+        <a href="login.html" id="nav-login-btn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+    <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+    <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+    <a href="admin.html"     class="nav-link" id="mob-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+    <div class="mobile-menu-cta">
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <!-- Hero -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-content animate-fade-in-up">
+            <div class="hero-badge"><span class="live-dot"></span> Live IoT Dashboard</div>
+            <h1 class="hero-title">G H Raisoni College of<br>Engineering &amp; Management<br><span class="dept">Nagpur</span></h1>
+            <p class="hero-subtitle">Department of Electronics &amp; Telecommunication Engineering<br><strong style="color:var(--color-orange)">Project Lab — Room No. B-313</strong></p>
+            <div class="hero-cta">
+              <a href="dashboard.html" class="btn btn-primary btn-lg"><i class="fas fa-tachometer-alt"></i> Open Dashboard</a>
+              <a href="login.html"     class="btn btn-accent btn-lg" id="hero-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-item"><i class="fas fa-chalkboard-teacher"></i> Lab Incharge: <strong>Dr. Sanket Kasturiwala</strong></div>
+              <div class="hero-meta-item"><i class="fas fa-map-marker-alt"></i> <strong>Room B-313, GHRCEMN, Nagpur</strong></div>
+              <div class="hero-meta-item"><i class="fas fa-satellite-dish"></i> Powered by <strong>ThingSpeak IoT Platform</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-orbit"><div class="orbit-dot"></div></div>
+          <div class="hero-center-icon">📡</div>
+        </div>
+      </section>
+
+      <!-- Ticker -->
+      <div class="ticker-wrap">
+        <div class="ticker-inner">
+          <div class="ticker-label"><i class="fas fa-satellite-dish"></i> LIVE</div>
+          <div class="ticker-content" id="live-ticker-content">📡 GHRCEMN ETC Project Lab — IoT Dashboard &nbsp;•&nbsp; Room B-313 &nbsp;•&nbsp; Live ThingSpeak Data &nbsp;•&nbsp; GHRCEMN ETC Project Lab — IoT Dashboard &nbsp;•&nbsp; Room B-313 &nbsp;•&nbsp; Live ThingSpeak Data</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <section class="hero-stats-section">
+        <div class="container">
+          <div class="hero-stats-grid stagger">
+            <div class="hero-stat animate-fade-in-up"><span class="num gradient-text" id="stat-total">—</span><span class="lbl">Total Projects</span></div>
+            <div class="hero-stat animate-fade-in-up"><span class="num gradient-text" id="stat-active">—</span><span class="lbl">Active Channels</span></div>
+            <div class="hero-stat animate-fade-in-up"><span class="num gradient-text" id="stat-fields">—</span><span class="lbl">Data Fields</span></div>
+            <div class="hero-stat animate-fade-in-up"><span class="num" style="color:var(--color-orange)">B-313</span><span class="lbl">Project Lab Room</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Nav -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header"><h2>Explore the <span class="gradient-text">Lab Portal</span></h2><p>Navigate to key sections of the ETC Project Lab dashboard</p></div>
+          <div class="quick-nav-grid stagger">
+            <a href="dashboard.html" class="quick-nav-card animate-fade-in-up"><div class="qn-icon">📊</div><div class="qn-title">Live Dashboard</div><div class="qn-desc">View all IoT project channels with live graphs and real-time data</div><div class="qn-arrow"><i class="fas fa-arrow-right"></i> Open Dashboard</div></a>
+            <a href="login.html"     class="quick-nav-card animate-fade-in-up"><div class="qn-icon">➕</div><div class="qn-title">Add New Project</div><div class="qn-desc">Login and connect your ThingSpeak channel to monitor your IoT project</div><div class="qn-arrow"><i class="fas fa-arrow-right"></i> Login to Add</div></a>
+            <a href="projects.html"  class="quick-nav-card animate-fade-in-up"><div class="qn-icon">📋</div><div class="qn-title">All Projects</div><div class="qn-desc">Browse all registered lab projects, view configurations and data</div><div class="qn-arrow"><i class="fas fa-arrow-right"></i> View Projects</div></a>
+            <a href="faculty.html"   class="quick-nav-card animate-fade-in-up"><div class="qn-icon">👨‍🏫</div><div class="qn-title">Faculty</div><div class="qn-desc">Meet the lab Lab Incharge guiding this lab</div><div class="qn-arrow"><i class="fas fa-arrow-right"></i> Meet Faculty</div></a>
+            <a href="about.html"     class="quick-nav-card animate-fade-in-up"><div class="qn-icon">🏛️</div><div class="qn-title">About the Lab</div><div class="qn-desc">Learn about the ETC Project Lab, facilities, vision and mission</div><div class="qn-arrow"><i class="fas fa-arrow-right"></i> Learn More</div></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About snippet -->
+      <section class="section-sm" style="background:rgba(0,0,0,.3); border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+        <div class="container">
+          <div class="grid-2 gap-md">
+            <div class="animate-fade-in-up">
+              <h2 style="font-size:1.5rem; margin-bottom:var(--space-md)">About <span class="gradient-text">Project Lab B-313</span></h2>
+              <p style="color:var(--text-muted); line-height:1.8; margin-bottom:var(--space-md)">The ETC Project Lab at GHRCEMN is a state-of-the-art facility where students design, build and test real-world electronics and IoT systems. This dashboard lets students and faculty monitor ThingSpeak-connected projects live, track sensor data, and analyze trends in real time.</p>
+              <a href="about.html" class="btn btn-outline"><i class="fas fa-info-circle"></i> Read More</a>
+            </div>
+            <div class="animate-fade-in-up" style="display:flex; flex-direction:column; gap:var(--space-sm)">
+              <div class="card" style="padding:var(--space-md); display:flex; align-items:center; gap:var(--space-md)"><div class="stat-card-icon purple"><i class="fas fa-microchip"></i></div><div><div style="font-weight:600">IoT &amp; Embedded Systems</div><div class="text-muted text-sm">Arduino, ESP32, Raspberry Pi projects</div></div></div>
+              <div class="card" style="padding:var(--space-md); display:flex; align-items:center; gap:var(--space-md)"><div class="stat-card-icon orange"><i class="fas fa-chart-line"></i></div><div><div style="font-weight:600">Real-Time Monitoring</div><div class="text-muted text-sm">ThingSpeak API integration</div></div></div>
+              <div class="card" style="padding:var(--space-md); display:flex; align-items:center; gap:var(--space-md)"><div class="stat-card-icon green"><i class="fas fa-wifi"></i></div><div><div style="font-weight:600">Wireless Connectivity</div><div class="text-muted text-sm">Live sensor data over internet</div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="footer-logo-icon" style="background:white; padding:4px; overflow:hidden">
+                <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.style.background='var(--grad-purple)';this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-microchip\' style=\'color:white;font-size:1.2rem\'></i>'">
+              </div>
+              <div><div class="ft">GHRCEMN</div><div class="fs">ETC Project Lab</div></div>
+            </div>
+            <p class="footer-desc">G H Raisoni College of Engineering &amp; Management, Nagpur. Department of Electronics &amp; Telecommunication Engineering — Project Lab, Room No. B-313.</p>
+            <div class="footer-address"><strong>Lab Incharge:</strong> Dr. Sanket Kasturiwala<br><strong>Room:</strong> B-313 | <strong>Dept:</strong> ETC</div>
+          </div>
+          <div class="footer-col"><h4>Navigation</h4><div class="footer-links"><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a><a href="dashboard.html" class="footer-link"><i class="fas fa-chevron-right"></i> Dashboard</a><a href="projects.html" class="footer-link"><i class="fas fa-chevron-right"></i> Projects</a><a href="faculty.html" class="footer-link"><i class="fas fa-chevron-right"></i> Faculty</a><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About</a></div></div>
+          <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="login.html" class="footer-link"><i class="fas fa-chevron-right"></i> Login</a><a href="dashboard.html" class="footer-link"><i class="fas fa-chevron-right"></i> Dashboard</a><a href="https://thingspeak.com" target="_blank" class="footer-link"><i class="fas fa-external-link-alt"></i> ThingSpeak</a></div></div>
+          <div class="footer-col"><h4>College</h4><div class="footer-links"><a href="https://ghrcemn.raisoni.net" target="_blank" class="footer-link"><i class="fas fa-external-link-alt"></i> GHRCEMN Website</a><a href="https://raisoni.net" target="_blank" class="footer-link"><i class="fas fa-external-link-alt"></i> Raisoni Group</a></div></div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-left">
+            <span>© 2026 ETC Department GHRCEMN | G H Raisoni College of Engineering &amp; Management, Nagpur</span>
+            <span>Project Lab — Room No. B-313 | Department of Electronics &amp; Telecommunication Engineering</span>
+          </div>
+          <div class="footer-bottom-right"><span>Developed by <span class="dev-credit">Vedant Khorgade</span></span></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast-container"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      initNavbar();
+      updateStatsBar();
+      // Update hero button if logged in
+      auth.onAuthStateChanged(user => {
+        const heroBtn = document.getElementById('hero-login-btn');
+        if (user && heroBtn) { heroBtn.href = 'add-channel.html'; heroBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add Project'; }
+      });
+    });
+  </script>
+</body>
+</html>

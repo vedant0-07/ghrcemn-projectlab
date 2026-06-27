@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All IoT Projects — GHRCEMN ETC Project Lab B-313.">
+  <title>All Projects — GHRCEMN ETC Project Lab</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .projects-table-wrap { background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); overflow:hidden; }
+    table { width:100%; border-collapse:collapse; }
+    thead tr { background:rgba(106,13,173,0.1); border-bottom:1px solid var(--border-color); }
+    th { padding:var(--space-md) var(--space-lg); text-align:left; font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; }
+    tbody tr { border-bottom:1px solid rgba(255,255,255,0.04); transition:background var(--transition-fast); }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:hover { background:rgba(106,13,173,0.06); }
+    td { padding:var(--space-md) var(--space-lg); font-size:0.88rem; vertical-align:middle; }
+    .td-name { font-weight:600; max-width:200px; }
+    .td-name .td-desc { font-size:0.73rem; color:var(--text-muted); font-weight:400; margin-top:2px; }
+    .td-actions { display:flex; gap:var(--space-sm); }
+    .empty-table { padding:var(--space-2xl); text-align:center; color:var(--text-muted); }
+    .table-scroll { overflow-x:auto; }
+    .export-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-lg); flex-wrap:wrap; gap:var(--space-md); }
+  </style>
+</head>
+<body data-page="projects">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo">
+          <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" onerror="this.parentElement.innerHTML='<span style=\'font-weight:900;\'>GH</span>'">
+        </div>
+        <div class="navbar-brand-text">
+          <span class="brand-title">GHRCEMN</span>
+          <span class="brand-sub">ETC Project Lab · B-313</span>
+        </div>
+      </a>
+      <div class="navbar-menu">
+        <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="projects.html"  class="nav-link active"><i class="fas fa-project-diagram"></i> Projects</a>
+        <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+        <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="admin.html"     class="nav-link" id="nav-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="navbar-cta" style="gap:var(--space-sm)">
+        <span id="nav-user-label" class="badge badge-purple" style="display:none"></span>
+        <a href="add-channel.html" id="nav-add-project" class="btn btn-accent btn-sm" style="display:none"><i class="fas fa-plus"></i> Add Project</a>
+        <button id="nav-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i></button>
+        <a href="login.html" id="nav-login-btn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="projects.html"  class="nav-link active"><i class="fas fa-project-diagram"></i> Projects</a>
+    <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+    <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+    <div class="mobile-menu-cta">
+      <button class="btn btn-danger" onclick="signOut()" id="mob-logout-btn" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      <a href="login.html" class="btn btn-primary" id="mob-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <!-- Page Hero -->
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>Projects</span></div>
+          <h1><i class="fas fa-project-diagram" style="color:var(--color-orange)"></i> All <span class="gradient-text">Projects</span></h1>
+          <p>Manage all registered IoT project channels from the ETC Project Lab B-313</p>
+        </div>
+      </div>
+
+      <section class="section-sm">
+        <div class="container">
+          <div class="export-header">
+            <div>
+              <h2 style="font-size:1.2rem; font-weight:700">Registered Channels <span id="project-count" style="color:var(--text-muted); font-size:0.9rem; font-weight:400"></span></h2>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap">
+              <a href="add-channel.html" class="btn btn-accent btn-sm"><i class="fas fa-plus"></i> Add Project</a>
+              <button class="btn btn-danger btn-sm" id="btn-clear-all"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="projects-table-wrap">
+            <div class="table-scroll">
+              <table id="projects-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Project</th>
+                    <th>Channel ID</th>
+                    <th>API Key</th>
+                    <th>Fields</th>
+                    <th>Batch</th>
+                    <th>Added By</th>
+                    <th>Status</th>
+                    <th>Added</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-tbody">
+                  <tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="empty-table" class="empty-table" style="display:none">
+              <i class="fas fa-satellite-dish" style="font-size:3rem; opacity:0.3; margin-bottom:var(--space-md); display:block"></i>
+              <h3 style="margin-bottom:var(--space-sm)">No projects yet</h3>
+              <p>Add your first IoT project to get started</p>
+              <a href="add-channel.html" class="btn btn-primary mt-md"><i class="fas fa-plus"></i> Add Project</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="footer-logo-icon" style="background:white;padding:4px;overflow:hidden">
+                <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.style.background='var(--grad-purple)';this.style.display='none'">
+              </div>
+              <div><div class="ft">GHRCEMN</div><div class="fs">ETC Project Lab</div></div>
+            </div>
+            <p class="footer-desc">G H Raisoni College of Engineering &amp; Management, Nagpur. ETC Department — Project Lab, Room B-313.</p>
+          </div>
+          <div class="footer-col"><h4>Navigation</h4><div class="footer-links">
+            <a href="index.html"     class="footer-link"><i class="fas fa-chevron-right"></i> Home</a>
+            <a href="dashboard.html" class="footer-link"><i class="fas fa-chevron-right"></i> Dashboard</a>
+            <a href="projects.html"  class="footer-link"><i class="fas fa-chevron-right"></i> Projects</a>
+            <a href="faculty.html"   class="footer-link"><i class="fas fa-chevron-right"></i> Faculty</a>
+            <a href="about.html"     class="footer-link"><i class="fas fa-chevron-right"></i> About</a>
+          </div></div>
+          <div class="footer-col"><h4>Resources</h4><div class="footer-links">
+            <a href="login.html"                class="footer-link"><i class="fas fa-chevron-right"></i> Login</a>
+            <a href="https://thingspeak.com"    class="footer-link" target="_blank"><i class="fas fa-external-link-alt"></i> ThingSpeak</a>
+            <a href="https://ghrcemn.raisoni.net" class="footer-link" target="_blank"><i class="fas fa-external-link-alt"></i> GHRCEMN</a>
+          </div></div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-left">
+            <span>© 2026 ETC Department GHRCEMN | G H Raisoni College of Engineering &amp; Management, Nagpur</span>
+            <span>Project Lab — Room No. B-313 | Department of Electronics &amp; Telecommunication Engineering</span>
+          </div>
+          <div class="footer-bottom-right"><span>Developed by <span class="dev-credit">Vedant Khorgade</span></span></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    function escH(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    }
+
+    async function renderTable() {
+      const tbody    = document.getElementById('projects-tbody');
+      const emptyDiv = document.getElementById('empty-table');
+      const countEl  = document.getElementById('project-count');
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+
+      try {
+        const channels = await getAllChannels();
+        if (countEl) countEl.textContent = `(${channels.length})`;
+        tbody.innerHTML = '';
+
+        if (!channels.length) {
+          emptyDiv.style.display = 'block';
+          document.getElementById('projects-table').style.display = 'none';
+          return;
+        }
+        emptyDiv.style.display = 'none';
+        document.getElementById('projects-table').style.display = '';
+
+        // Build all rows at once (faster than appendChild loop)
+        tbody.innerHTML = channels.map((ch, i) => {
+          const ts = ch.addedAt?.toDate ? ch.addedAt.toDate().toLocaleDateString('en-IN') : '—';
+          return `
+            <tr>
+              <td style="color:var(--text-muted)">${i + 1}</td>
+              <td class="td-name">${escH(ch.name)}<div class="td-desc">${escH(ch.description || '—')}</div></td>
+              <td><code style="color:var(--color-purple-light);font-size:.8rem">${escH(ch.channelId)}</code></td>
+              <td><code style="color:var(--text-muted);font-size:.8rem">${maskKey(ch.apiKey)}</code></td>
+              <td>${ch.fieldCount || 0}</td>
+              <td style="font-size:.82rem;color:var(--text-muted)">${escH(ch.batch || '—')}</td>
+              <td style="font-size:.82rem;color:var(--text-muted)">${escH(ch.addedByName || '—')}</td>
+              <td><span class="badge ${ch.status === 'error' ? 'badge-danger' : 'badge-success'}">${ch.status === 'error' ? 'Error' : 'Active'}</span></td>
+              <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${ts}</td>
+              <td>
+                <div class="td-actions">
+                  <a href="channel-detail.html?id=${ch.id}" class="btn btn-primary btn-sm btn-icon" title="View"><i class="fas fa-eye"></i></a>
+                  <button class="btn btn-danger btn-sm btn-icon delete-row-btn" data-id="${ch.id}" data-name="${escH(ch.name)}" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
+
+        // Attach delete handlers
+        document.querySelectorAll('.delete-row-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!isLoggedIn()) { showToast('Please login to delete', 'error'); return; }
+            if (!confirmAction(`Delete "${btn.dataset.name}"? This cannot be undone.`)) return;
+            try {
+              await deleteChannel(btn.dataset.id);
+              showToast('Project deleted', 'info');
+              renderTable();
+            } catch (e) { showToast(e.message, 'error'); }
+          });
+        });
+
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="10" style="color:#f87171;padding:1.5rem;text-align:center"><i class="fas fa-exclamation-circle"></i> ${e.message}</td></tr>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      initNavbar();
+      await renderTable();
+
+      document.getElementById('btn-clear-all')?.addEventListener('click', async () => {
+        if (!isAdmin()) { showToast('Only Admin can clear all projects', 'error'); return; }
+        if (!confirmAction('Delete ALL projects? This cannot be undone!')) return;
+        try {
+          const channels = await getAllChannels();
+          await Promise.all(channels.map(c => deleteChannel(c.id)));
+          showToast('All projects cleared', 'info');
+          renderTable();
+        } catch (e) { showToast(e.message, 'error'); }
+      });
+    });
+  </script>
+</body>
+</html>

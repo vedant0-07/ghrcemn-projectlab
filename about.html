@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — GHRCEMN ETC Project Lab</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .mission-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--space-lg); }
+    .mission-card { background:var(--grad-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:var(--space-xl); transition:all var(--transition-base); }
+    .mission-card:hover { border-color:rgba(106,13,173,.4); transform:translateY(-3px); box-shadow:var(--shadow-purple); }
+    .mission-icon { font-size:1.8rem; margin-bottom:var(--space-md); display:block; }
+    .mission-card h3 { font-size:1rem; font-weight:700; margin-bottom:var(--space-sm); }
+    .mission-card p  { font-size:.85rem; color:var(--text-muted); line-height:1.7; }
+    .facilities-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:var(--space-md); }
+    .facility-item { display:flex; align-items:center; gap:var(--space-md); background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--space-md); transition:all var(--transition-base); }
+    .facility-item:hover { border-color:rgba(255,107,0,.3); }
+    .facility-icon { font-size:1.4rem; flex-shrink:0; }
+    .facility-text .ft { font-size:.88rem; font-weight:600; }
+    .facility-text .fd { font-size:.75rem; color:var(--text-muted); }
+  </style>
+</head>
+<body data-page="about">
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo"><img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" onerror="this.parentElement.innerHTML='<span style=\'font-weight:900;\'>GH</span>'"></div>
+        <div class="navbar-brand-text"><span class="brand-title">GHRCEMN</span><span class="brand-sub">ETC Project Lab · B-313</span></div>
+      </a>
+      <div class="navbar-menu">
+        <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+        <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+        <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="admin.html"     class="nav-link" id="nav-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="navbar-cta" style="gap:var(--space-sm)">
+        <span id="nav-user-label" class="badge badge-purple" style="display:none"></span>
+        <a href="add-channel.html" id="nav-add-project" class="btn btn-accent btn-sm" style="display:none"><i class="fas fa-plus"></i> Add Project</a>
+        <button id="nav-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i></button>
+        <a href="login.html" id="nav-login-btn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+    <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+    <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+    <div class="mobile-menu-cta"><a href="login.html" class="btn btn-primary">Login</a></div>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><span>About</span></div>
+          <h1><i class="fas fa-info-circle" style="color:var(--color-orange)"></i> About <span class="gradient-text">Project Lab B-313</span></h1>
+          <p>G H Raisoni College of Engineering &amp; Management, Nagpur — ETC Department</p>
+        </div>
+      </div>
+
+      <!-- About GHRCEMN -->
+      <section class="section">
+        <div class="container">
+          <div class="grid-2 gap-md">
+            <div class="animate-fade-in-up">
+              <h2 style="font-size:1.6rem; margin-bottom:var(--space-md)">G H Raisoni College of<br><span class="gradient-text">Engineering &amp; Management</span></h2>
+              <p style="color:var(--text-muted); line-height:1.8; margin-bottom:var(--space-md)">G H Raisoni College of Engineering and Management, Nagpur (GHRCEMN) is a premier autonomous engineering institution affiliated to RTMNU, Nagpur. The college is recognized by AICTE and accredited by NAAC with an A+ grade.</p>
+              <p style="color:var(--text-muted); line-height:1.8; margin-bottom:var(--space-lg)">The Department of Electronics &amp; Telecommunication Engineering (ETC) operates Project Lab B-313, equipped with cutting-edge tools for hands-on IoT and embedded systems development. Lab Incharge: <strong style="color:var(--color-orange)">Dr. Sanket Kasturiwala</strong>.</p>
+              <div style="display:flex; flex-direction:column; gap:var(--space-sm)">
+                <div style="display:flex; align-items:center; gap:var(--space-sm); font-size:.88rem"><i class="fas fa-check-circle" style="color:#4ade80"></i> NAAC A+ Accredited</div>
+                <div style="display:flex; align-items:center; gap:var(--space-sm); font-size:.88rem"><i class="fas fa-check-circle" style="color:#4ade80"></i> NBA Accredited Programs</div>
+                <div style="display:flex; align-items:center; gap:var(--space-sm); font-size:.88rem"><i class="fas fa-check-circle" style="color:#4ade80"></i> AICTE Approved</div>
+                <div style="display:flex; align-items:center; gap:var(--space-sm); font-size:.88rem"><i class="fas fa-check-circle" style="color:#4ade80"></i> Autonomous Institute — RTMNU</div>
+              </div>
+            </div>
+            <div class="animate-fade-in-up">
+              <div class="card" style="padding:var(--space-xl); height:100%; display:flex; flex-direction:column; justify-content:center; text-align:center">
+                <span style="font-size:5rem; margin-bottom:var(--space-lg); display:block">🏛️</span>
+                <h3 style="font-size:1.3rem; margin-bottom:var(--space-sm)">GHRCEMN Nagpur</h3>
+                <p class="text-muted" style="margin-bottom:var(--space-md)">Department of Electronics &amp; Telecommunication Engineering</p>
+                <div class="badge badge-purple" style="margin:0 auto; font-size:.8rem">Project Lab — Room No. B-313</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Vision & Mission -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header"><h2>Vision &amp; <span class="gradient-text">Mission</span></h2><p>Guiding principles of the ETC Project Lab</p></div>
+          <div class="mission-grid stagger">
+            <div class="mission-card animate-fade-in-up"><span class="mission-icon">🎯</span><h3>Vision</h3><p>To be a hub of innovation where students bridge the gap between theoretical knowledge and real-world IoT and electronics applications.</p></div>
+            <div class="mission-card animate-fade-in-up"><span class="mission-icon">🚀</span><h3>Mission</h3><p>Provide hands-on experience with industry-grade tools, foster research mindset, and equip students with practical skills in embedded systems, IoT, and communication technologies.</p></div>
+            <div class="mission-card animate-fade-in-up"><span class="mission-icon">🌐</span><h3>IoT Focus</h3><p>Integrate Internet of Things with real-time cloud platforms like ThingSpeak for live data monitoring, visualization, and analysis of student projects.</p></div>
+            <div class="mission-card animate-fade-in-up"><span class="mission-icon">🤝</span><h3>Collaboration</h3><p>Encourage team-based project development, interdisciplinary learning, and collaboration with industry partners for real-world problem solving.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Facilities -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header"><h2>Lab <span class="gradient-text">Facilities</span></h2><p>Equipment and resources available in Project Lab B-313</p></div>
+          <div class="facilities-list stagger">
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🔧</div><div class="facility-text"><div class="ft">Workstations</div><div class="fd">High-performance computing stations</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">📡</div><div class="facility-text"><div class="ft">IoT Kits</div><div class="fd">Arduino, ESP32, Raspberry Pi boards</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">📊</div><div class="facility-text"><div class="ft">Oscilloscopes</div><div class="fd">Digital signal analysis equipment</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🔌</div><div class="facility-text"><div class="ft">Power Supplies</div><div class="fd">Variable DC power supply units</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🌐</div><div class="facility-text"><div class="ft">High-Speed Wi-Fi</div><div class="fd">For cloud IoT integration</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">☁️</div><div class="facility-text"><div class="ft">Cloud Access</div><div class="fd">ThingSpeak — live IoT data monitoring</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">⚡</div><div class="facility-text"><div class="ft">Electronic Test Bench</div><div class="fd">Function generators, multimeters & analysers</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🏭</div><div class="facility-text"><div class="ft">Manufacturing Section</div><div class="fd">PCB fabrication and electronics assembly</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🖥️</div><div class="facility-text"><div class="ft">CNC PCB Milling Machine</div><div class="fd">Precision PCB prototyping via CNC routing</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🖨️</div><div class="facility-text"><div class="ft">3D Printer</div><div class="fd">Rapid prototyping for enclosures & parts</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🌑</div><div class="facility-text"><div class="ft">Dark Room</div><div class="fd">PCB etching and photolithography facility</div></div></div>
+            <div class="facility-item animate-fade-in-up"><div class="facility-icon">🛠️</div><div class="facility-text"><div class="ft">Soldering Stations</div><div class="fd">PCB assembly and repair</div></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="footer-logo-icon" style="background:white;padding:4px;overflow:hidden">
+                <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.style.background='var(--grad-purple)';this.style.display='none'">
+              </div>
+              <div><div class="ft">GHRCEMN</div><div class="fs">ETC Project Lab</div></div>
+            </div>
+            <p class="footer-desc">G H Raisoni College of Engineering &amp; Management, Nagpur. ETC Department — Project Lab, Room B-313.</p>
+          </div>
+          <div class="footer-col"><h4>Navigation</h4><div class="footer-links"><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a><a href="dashboard.html" class="footer-link"><i class="fas fa-chevron-right"></i> Dashboard</a><a href="projects.html" class="footer-link"><i class="fas fa-chevron-right"></i> Projects</a><a href="faculty.html" class="footer-link"><i class="fas fa-chevron-right"></i> Faculty</a><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About</a></div></div>
+          <div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="login.html" class="footer-link"><i class="fas fa-chevron-right"></i> Login</a><a href="https://thingspeak.com" target="_blank" class="footer-link"><i class="fas fa-external-link-alt"></i> ThingSpeak</a><a href="https://ghrcemn.raisoni.net" target="_blank" class="footer-link"><i class="fas fa-external-link-alt"></i> GHRCEMN</a></div></div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-left">
+            <span>© 2026 ETC Department GHRCEMN | G H Raisoni College of Engineering &amp; Management, Nagpur</span>
+            <span>Project Lab — Room No. B-313 | Department of Electronics &amp; Telecommunication Engineering</span>
+          </div>
+          <div class="footer-bottom-right"><span>Developed by <span class="dev-credit">Vedant Khorgade</span></span></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast-container"></div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initNavbar);</script>
+</body>
+</html>

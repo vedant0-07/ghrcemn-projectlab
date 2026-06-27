@@ -1,0 +1,122 @@
+/* ============================================================
+   dashboard.css — Dashboard & Channel Card Styles
+   ============================================================ */
+
+/* ── Filter Bar ── */
+.filter-bar {
+  display: flex; align-items: center; gap: var(--space-md);
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-xl); flex-wrap: wrap;
+}
+.search-input-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-input-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+.search-input {
+  width: 100%; padding: 0.55rem 1rem 0.55rem 2.2rem;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); color: var(--text-primary); font-size: 0.88rem;
+  transition: border-color var(--transition-base);
+}
+.search-input:focus { border-color: var(--color-purple-mid); outline: none; }
+.search-input::placeholder { color: var(--text-muted); }
+.filter-select {
+  padding: 0.55rem 1rem; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  color: var(--text-primary); font-size: 0.88rem; cursor: pointer;
+  transition: border-color var(--transition-base);
+}
+.filter-select:focus { border-color: var(--color-purple-mid); outline: none; }
+.filter-select option { background: var(--bg-card); }
+
+/* ── Channel Cards Grid ── */
+.channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-lg); }
+
+/* ── Channel Card ── */
+.channel-card {
+  background: var(--grad-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: all var(--transition-base); display: flex; flex-direction: column;
+  position: relative;
+}
+.channel-card:hover { border-color: rgba(106,13,173,0.5); box-shadow: var(--shadow-purple); transform: translateY(-4px); }
+.channel-card-accent {
+  height: 4px; width: 100%;
+  background: linear-gradient(90deg, var(--color-purple), var(--color-orange));
+}
+.channel-card-header {
+  padding: var(--space-md) var(--space-lg);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm);
+}
+.channel-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 2px; line-height: 1.3; }
+.channel-card-desc  { font-size: 0.78rem; color: var(--text-muted); }
+.channel-card-meta  { display: flex; align-items: center; gap: var(--space-md); padding: 0 var(--space-lg); flex-wrap: wrap; }
+.channel-meta-item  { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-muted); }
+.channel-meta-item i { font-size: 0.7rem; color: var(--color-purple-light); }
+
+/* ── Mini Graph ── */
+.channel-card-chart {
+  padding: var(--space-md) var(--space-lg);
+  height: 160px; position: relative;
+}
+.chart-loading { display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; gap: var(--space-sm); }
+.chart-error   { display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; gap: var(--space-sm); color: #f87171; font-size: 0.82rem; text-align: center; }
+.chart-error i { font-size: 1.4rem; opacity: 0.6; }
+
+/* ── Card Actions ── */
+.channel-card-footer {
+  padding: var(--space-md) var(--space-lg);
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border-color); margin-top: auto;
+  flex-wrap: wrap; gap: var(--space-sm);
+}
+.channel-card-footer .last-updated { font-size: 0.73rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.channel-card-actions { display: flex; gap: var(--space-sm); }
+
+/* ── Refresh Indicator ── */
+.refresh-timer {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; color: var(--text-muted);
+}
+.refresh-bar-wrap {
+  width: 60px; height: 3px; background: var(--border-color);
+  border-radius: var(--radius-full); overflow: hidden;
+}
+.refresh-bar {
+  height: 100%; background: var(--color-purple-light);
+  border-radius: var(--radius-full);
+  animation: progressBar var(--refresh-duration, 15s) linear infinite;
+}
+@keyframes progressBar { from { width: 100%; } to { width: 0%; } }
+
+/* ── Dashboard Header ── */
+.dashboard-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md);
+}
+.dashboard-header h2 { font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: var(--space-sm); }
+.dashboard-header h2 i { color: var(--color-orange); }
+
+/* ── Stats Bar ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-md); margin-bottom: var(--space-xl);
+}
+.stat-card {
+  background: var(--grad-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: var(--space-lg);
+  display: flex; align-items: center; gap: var(--space-md);
+  transition: all var(--transition-base);
+}
+.stat-card:hover { border-color: rgba(106,13,173,0.4); transform: translateY(-2px); }
+.stat-card-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.stat-card-icon.purple { background: rgba(106,13,173,0.2); color: var(--color-purple-light); }
+.stat-card-icon.orange { background: rgba(255,107,0,0.15); color: var(--color-orange-light); }
+.stat-card-icon.green  { background: rgba(34,197,94,0.15); color: #4ade80; }
+.stat-card-icon.blue   { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.stat-card-info { flex: 1; }
+.stat-card-info .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; }
+.stat-card-info .stat-value { font-size: 1.5rem; font-weight: 800; font-family: var(--font-heading); color: var(--color-white); }

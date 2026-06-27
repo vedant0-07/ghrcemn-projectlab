@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login — GHRCEMN ETC Project Lab B-313">
+  <title>Login — GHRCEMN ETC Project Lab</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--grad-hero); }
+    .login-wrap {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: var(--space-lg);
+      position: relative; overflow: hidden;
+    }
+    .login-wrap::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(106,13,173,0.25) 0%, transparent 65%);
+      top: -150px; right: -150px; pointer-events: none;
+    }
+    .login-wrap::after {
+      content: ''; position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, transparent 65%);
+      bottom: -100px; left: -100px; pointer-events: none;
+    }
+    .login-card {
+      background: var(--grad-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      width: 100%; max-width: 440px;
+      position: relative; z-index: 1;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-header { text-align: center; margin-bottom: var(--space-xl); }
+    .login-logo {
+      width: 80px; height: 80px;
+      margin: 0 auto var(--space-md);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: white;
+      padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .login-logo-fallback { font-size: 2rem; background: var(--grad-purple); border-radius: var(--radius-lg); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); color: white; font-family: var(--font-heading); font-weight: 900; }
+    .login-college { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+    .login-header h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+    .login-tabs { display: flex; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); padding: 4px; margin-bottom: var(--space-lg); }
+    .login-tab {
+      flex: 1; padding: 0.55rem; text-align: center; border-radius: var(--radius-sm);
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all var(--transition-base);
+      color: var(--text-muted);
+    }
+    .login-tab.active { background: var(--color-purple); color: white; box-shadow: var(--shadow-purple); }
+    .login-role-badge {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.25);
+      border-radius: var(--radius-md); padding: 8px; margin-bottom: var(--space-lg);
+      font-size: 0.78rem; color: var(--color-orange-light);
+    }
+    .password-wrap { position: relative; }
+    .password-wrap .form-input { padding-right: 2.5rem; }
+    .toggle-pw {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); cursor: pointer; font-size: 0.85rem;
+      transition: color var(--transition-fast);
+    }
+    .toggle-pw:hover { color: var(--color-purple-light); }
+    .login-btn { width: 100%; justify-content: center; padding: 0.85rem; font-size: 1rem; }
+    .login-footer-text { text-align: center; margin-top: var(--space-md); font-size: 0.78rem; color: var(--text-muted); }
+    .login-error {
+      background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
+      border-radius: var(--radius-md); padding: 10px var(--space-md);
+      font-size: 0.82rem; color: #f87171; display: none; margin-bottom: var(--space-md);
+      display: none; align-items: center; gap: 8px;
+    }
+    .login-error.show { display: flex; }
+
+    /* Bottom brand bar */
+    .login-brand-bar {
+      text-align: center; padding: var(--space-md);
+      font-size: 0.72rem; color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+    @media (max-width: 480px) { .login-card { padding: var(--space-lg); } }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card animate-fade-in-up">
+      <!-- Header -->
+      <div class="login-header">
+        <div class="login-logo">
+          <img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN Logo" onerror="this.parentElement.innerHTML='<span style=\'font-size:1.5rem;color:#6a0dad;font-weight:900;\'>GH</span>'">
+        </div>
+        <h1><span class="gradient-text">ETC Project Lab</span></h1>
+        <p class="login-college">
+          G H Raisoni College of Engineering &amp; Management, Nagpur<br>
+          Department of Electronics &amp; Telecommunication Engineering<br>
+          <strong style="color:var(--color-orange)">Project Lab — Room No. B-313</strong>
+        </p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="login-tabs">
+        <div class="login-tab active" id="tab-student" onclick="setTab('student')">
+          <i class="fas fa-user-graduate"></i> Student
+        </div>
+        <div class="login-tab" id="tab-admin" onclick="setTab('admin')">
+          <i class="fas fa-user-shield"></i> Lab Incharge
+        </div>
+      </div>
+
+      <div class="login-role-badge" id="role-badge">
+        <i class="fas fa-user-graduate"></i> Logging in as <strong id="role-badge-text">Student</strong>
+      </div>
+
+      <!-- Error -->
+      <div class="login-error" id="login-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="login-error-msg">Invalid email or password.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-envelope" style="color:var(--color-purple-light)"></i> Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-lock" style="color:var(--color-purple-light)"></i> Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+            <span class="toggle-pw" onclick="togglePw()"><i class="fas fa-eye" id="pw-eye"></i></span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary login-btn" id="login-btn">
+          <i class="fas fa-sign-in-alt"></i> <span id="login-btn-text">Sign In</span>
+        </button>
+      </form>
+
+      <p class="login-footer-text">
+        <i class="fas fa-info-circle"></i> Students: Use credentials given by Lab Incharge
+      </p>
+    </div>
+  </div>
+
+  <div class="login-brand-bar">
+    © 2026 ETC Department GHRCEMN | Project Lab B-313 &nbsp;|&nbsp; Developed by Vedant Khorgade
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let activeTab = 'student';
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.getElementById('tab-student').classList.toggle('active', tab === 'student');
+      document.getElementById('tab-admin').classList.toggle('active',  tab === 'admin');
+      document.getElementById('role-badge-text').textContent = tab === 'admin' ? 'Lab Incharge (Admin)' : 'Student';
+      document.getElementById('login-btn-text').textContent  = tab === 'admin' ? 'Admin Sign In' : 'Student Sign In';
+      document.getElementById('role-badge').style.background = tab === 'admin' ? 'rgba(106,13,173,0.1)' : 'rgba(255,107,0,0.1)';
+    }
+
+    function togglePw() {
+      const inp = document.getElementById('login-password');
+      const eye = document.getElementById('pw-eye');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      eye.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn      = document.getElementById('login-btn');
+      const errDiv   = document.getElementById('login-error');
+      const errMsg   = document.getElementById('login-error-msg');
+
+      errDiv.classList.remove('show');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+
+      try {
+        const result = await signIn(email, password);
+        const role   = result.role;
+
+        // Validate role matches tab
+        if (activeTab === 'admin' && role !== 'admin') {
+          await auth.signOut();
+          throw new Error('You do not have Lab Incharge (admin) access.');
+        }
+
+        showToast(`Welcome! Signed in as ${role === 'admin' ? 'Lab Incharge' : 'Student'}`, 'success');
+
+        // Redirect — admin always goes to admin.html
+        const redirect = sessionStorage.getItem('redirectAfterLogin');
+        sessionStorage.removeItem('redirectAfterLogin');
+
+        setTimeout(() => {
+          if (role === 'admin') {
+            window.location.href = 'admin.html';
+          } else {
+            window.location.href = redirect || 'dashboard.html';
+          }
+        }, 800);
+
+      } catch (err) {
+        await auth.signOut().catch(()=>{});
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span id="login-btn-text">Sign In</span>';
+        let msg = 'Login failed. Check your email and password.';
+        if (err.code === 'auth/user-not-found')    msg = 'No account found with this email.';
+        if (err.code === 'auth/wrong-password')     msg = 'Incorrect password. Try again.';
+        if (err.code === 'auth/invalid-credential') msg = 'Invalid email or password.';
+        if (err.code === 'auth/invalid-email')      msg = 'Please enter a valid email address.';
+        if (err.code === 'auth/too-many-requests')  msg = 'Too many attempts. Try again later.';
+        if (err.message === 'You do not have Lab Incharge (admin) access.')
+          msg = '⚠️ This account is not set as Admin. Go to Firebase Console → Firestore → users → your UID → set role: "admin"';
+        errMsg.textContent = msg;
+        errDiv.classList.add('show');
+      }
+    }
+
+    // If already logged in, redirect
+    auth.onAuthStateChanged(async user => {
+      if (user) {
+        await getUserRole(user.uid);
+        window.location.href = currentUserRole === 'admin' ? 'admin.html' : 'dashboard.html';
+      }
+    });
+  </script>
+</body>
+</html>

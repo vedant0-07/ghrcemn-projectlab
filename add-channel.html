@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add a new ThingSpeak IoT channel — GHRCEMN ETC Project Lab B-313.">
+  <title>Add Project Channel — GHRCEMN ETC Project Lab</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="add-channel">
+  <!-- Auth Guard Banner -->
+  <div id="auth-guard-banner" style="display:none; background:rgba(248,113,113,0.12); border-bottom:1px solid rgba(248,113,113,0.3); padding:10px var(--space-lg); text-align:center; font-size:.85rem; color:#f87171">
+    <i class="fas fa-lock"></i> <strong>You must be logged in to add a project.</strong>
+    <a href="login.html" class="btn btn-danger btn-sm" style="margin-left:var(--space-md)"><i class="fas fa-sign-in-alt"></i> Login Now</a>
+  </div>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo"><img src="assets/logo/ghrcemn-logo.png" alt="GHRCEMN" onerror="this.parentElement.innerHTML='<span style=\'font-weight:900;\'>GH</span>'"></div>
+        <div class="navbar-brand-text"><span class="brand-title">GHRCEMN</span><span class="brand-sub">ETC Project Lab · B-313</span></div>
+      </a>
+      <div class="navbar-menu">
+        <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+        <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+        <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="admin.html"     class="nav-link" id="nav-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="navbar-cta" style="gap:var(--space-sm)">
+        <span id="nav-user-label" class="badge badge-purple" style="display:none"></span>
+        <button id="nav-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i></button>
+        <a href="login.html" id="nav-login-btn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"     class="nav-link"><i class="fas fa-home"></i> Home</a>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+    <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
+    <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+    <div class="mobile-menu-cta"><a href="login.html" class="btn btn-primary">Login</a></div>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span><a href="dashboard.html">Dashboard</a><span class="breadcrumb-sep">/</span><span>Add Channel</span></div>
+          <h1><i class="fas fa-plus-circle" style="color:var(--color-orange)"></i> Add <span class="gradient-text">New IoT Channel</span></h1>
+          <p>Connect your ThingSpeak project in 4 easy steps</p>
+        </div>
+      </div>
+
+      <section class="section-sm">
+        <div class="container">
+          <div class="form-page">
+            <!-- Step Progress -->
+            <div class="step-progress" id="step-progress">
+              <div id="step-progress-fill" class="step-progress-fill" style="width:0%"></div>
+              <div class="step-item active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Project Info</div>
+              </div>
+              <div class="step-item" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">ThingSpeak Config</div>
+              </div>
+              <div class="step-item" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Display Settings</div>
+              </div>
+              <div class="step-item" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Preview &amp; Save</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <!-- STEP 1: Project Info -->
+              <div class="form-step active" id="step-1">
+                <h3 style="font-size:1.2rem;margin-bottom:var(--space-lg)"><i class="fas fa-clipboard-list" style="color:var(--color-orange)"></i> Project Information</h3>
+                <div class="form-group">
+                  <label class="form-label">Project / Channel Name <span class="required">*</span></label>
+                  <input type="text" id="project-name" class="form-input" placeholder="e.g. Smart Weather Station" required>
+                  <div class="form-error-msg">Project name is required</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <textarea id="project-desc" class="form-textarea" placeholder="Briefly describe what this project monitors…"></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Batch / Group / Room <span class="required">*</span></label>
+                  <input type="text" id="project-batch" class="form-input" placeholder="e.g. 2024-25 | Group A | Room B-313" required>
+                  <div class="form-error-msg">Batch/group is required</div>
+                  <div class="form-hint">Helps identify which student batch / project group this belongs to</div>
+                </div>
+              </div>
+
+              <!-- STEP 2: ThingSpeak Config -->
+              <div class="form-step" id="step-2">
+                <h3 style="font-size:1.2rem;margin-bottom:var(--space-lg)"><i class="fas fa-satellite-dish" style="color:var(--color-orange)"></i> ThingSpeak Configuration</h3>
+                <div class="form-group">
+                  <label class="form-label">Channel ID <span class="required">*</span></label>
+                  <input type="text" id="channel-id" class="form-input" placeholder="e.g. 2345678" required>
+                  <div class="form-error-msg">Channel ID is required and must be numeric</div>
+                  <div class="form-hint">Find this in your ThingSpeak channel settings</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Read API Key <span class="required">*</span></label>
+                  <input type="text" id="api-key" class="form-input" placeholder="e.g. XXXXXXXXXXXXXXXX" required autocomplete="off">
+                  <div class="form-error-msg">API key is required</div>
+                  <div class="form-hint">Read API Key from ThingSpeak → Channel → API Keys tab</div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Number of Fields <span class="required">*</span></label>
+                    <select id="field-count" class="form-select" required>
+                      <option value="1">1 Field</option>
+                      <option value="2">2 Fields</option>
+                      <option value="3" selected>3 Fields</option>
+                      <option value="4">4 Fields</option>
+                      <option value="5">5 Fields</option>
+                      <option value="6">6 Fields</option>
+                      <option value="7">7 Fields</option>
+                      <option value="8">8 Fields</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Refresh Interval</label>
+                    <select id="refresh-interval" class="form-select">
+                      <option value="10">10 seconds</option>
+                      <option value="15" selected>15 seconds</option>
+                      <option value="30">30 seconds</option>
+                      <option value="60">1 minute</option>
+                      <option value="300">5 minutes</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: Display Settings -->
+              <div class="form-step" id="step-3">
+                <h3 style="font-size:1.2rem;margin-bottom:var(--space-lg)"><i class="fas fa-palette" style="color:var(--color-orange)"></i> Display Preferences</h3>
+                <div class="form-group">
+                  <label class="form-label">Field Labels</label>
+                  <div class="form-hint" style="margin-bottom:var(--space-md)">Give meaningful names to each data field (e.g. Temperature, Humidity)</div>
+                  <div id="field-labels-list" class="field-labels-list"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Default Chart Type</label>
+                  <select id="chart-type" class="form-select">
+                    <option value="line" selected>Line Chart</option>
+                    <option value="bar">Bar Chart</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Accent Color</label>
+                  <div class="color-options">
+                    <div class="color-option" data-color="#6a0dad" style="background:#6a0dad" title="Purple"></div>
+                    <div class="color-option" data-color="#ff6b00" style="background:#ff6b00" title="Orange"></div>
+                    <div class="color-option" data-color="#4ade80" style="background:#4ade80" title="Green"></div>
+                    <div class="color-option" data-color="#60a5fa" style="background:#60a5fa" title="Blue"></div>
+                    <div class="color-option" data-color="#f87171" style="background:#f87171" title="Red"></div>
+                    <div class="color-option" data-color="#facc15" style="background:#facc15" title="Yellow"></div>
+                    <div class="color-option" data-color="#34d399" style="background:#34d399" title="Teal"></div>
+                    <div class="color-option" data-color="#e879f9" style="background:#e879f9" title="Pink"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: Preview & Confirm -->
+              <div class="form-step" id="step-4">
+                <h3 style="font-size:1.2rem;margin-bottom:var(--space-lg)"><i class="fas fa-check-circle" style="color:var(--color-orange)"></i> Preview &amp; Confirm</h3>
+                <div id="preview-panel" class="preview-panel"></div>
+                <div style="margin-bottom:var(--space-md)">
+                  <button type="button" id="btn-test-fetch" class="btn btn-outline"><i class="fas fa-plug"></i> Test Connection</button>
+                  <div id="test-fetch-area" class="test-fetch-area" style="display:none">
+                    <span class="text-muted text-sm">Click "Test Connection" to verify your credentials</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nav Buttons -->
+              <div class="form-nav">
+                <button type="button" id="btn-prev" class="btn btn-outline" style="display:none"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button type="button" id="btn-next" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                <button type="button" id="btn-submit" class="btn btn-accent" style="display:none"><i class="fas fa-save"></i> Save Channel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none;padding-top:0">
+          <div class="footer-bottom-left">
+            <span>© 2026 ETC Department GHRCEMN | G H Raisoni College of Engineering &amp; Management, Nagpur</span>
+            <span>Project Lab — Room No. B-313 | Department of Electronics &amp; Telecommunication Engineering</span>
+          </div>
+          <div class="footer-bottom-right"><span>Developed by <span class="dev-credit">Vedant Khorgade</span></span></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toast-container"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/thingspeak.js"></script>
+  <script src="js/add-channel.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      initNavbar();
+      await initAddChannel();
+      // Show guard banner if not logged in after check
+      auth.onAuthStateChanged(user => {
+        const banner = document.getElementById('auth-guard-banner');
+        if (banner) banner.style.display = user ? 'none' : 'block';
+      });
+    });
+  </script>
+</body>
+</html>
