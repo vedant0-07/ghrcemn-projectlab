@@ -59,9 +59,10 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Channels: any logged-in user can read & create; edit/delete own or admin
+    // Channels: PUBLIC read (visitors can see projects/graphs without login)
+    // Only logged-in users can create/edit/delete
     match /channels/{channelId} {
-      allow read:   if isLoggedIn();
+      allow read:   if true;          // ← public access for visitors
       allow create: if isLoggedIn();
       allow update: if isLoggedIn() &&
         (resource.data.addedBy == request.auth.uid || isAdmin());

@@ -22,22 +22,29 @@ async function waitForAuthAndGet(queryFn) {
   });
 }
 
-// ── Get All Channels ─────────────────────────────────────────
+// ── Get All Channels (public — no login required to view) ────
 async function getAllChannels() {
   return waitForAuthAndGet(async () => {
-    // If not logged in, return empty (public pages show no data to anonymous)
-    if (!auth.currentUser) return [];
-    const snap = await db.collection(CHANNELS_COL).orderBy('addedAt', 'desc').get();
-    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    try {
+      const snap = await db.collection(CHANNELS_COL).orderBy('addedAt', 'desc').get();
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (e) {
+      console.warn('getAllChannels error:', e.message);
+      return [];
+    }
   });
 }
 
-// ── Get One Channel ──────────────────────────────────────────
+// ── Get One Channel (public — no login required to view) ─────
 async function getChannelById(id) {
   return waitForAuthAndGet(async () => {
-    if (!auth.currentUser) return null;
-    const doc = await db.collection(CHANNELS_COL).doc(id).get();
-    return doc.exists ? { id: doc.id, ...doc.data() } : null;
+    try {
+      const doc = await db.collection(CHANNELS_COL).doc(id).get();
+      return doc.exists ? { id: doc.id, ...doc.data() } : null;
+    } catch (e) {
+      console.warn('getChannelById error:', e.message);
+      return null;
+    }
   });
 }
 

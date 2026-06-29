@@ -128,36 +128,58 @@ let detailChartInstances = {};
 function renderDetailCharts(parsed) {
   const grid = qs('#detail-charts-grid');
   if (!grid) return;
-  grid.innerHTML = '';
 
-  // Destroy old charts
+  // ── REFRESH path: charts already exist — update data IN-PLACE ──
+  // This prevents the layout jump / scroll glitch on every 15s refresh
+  if (Object.keys(detailChartInstances).length > 0) {
+    parsed.fields.forEach((field, i) => {
+      const nums = field.values.filter(v => v !== null);
+      if (!nums.length) return;
+      const canvasId = `detail-chart-${i}`;
+      const chart = detailChartInstances[canvasId];
+      if (chart) {
+        chart.data.labels = parsed.labels;
+        chart.data.datasets[0].data = field.values;
+        chart.update('none'); // instant, no animation, no layout shift
+      }
+    });
+    return;
+  }
+
+  // ── FIRST LOAD path: build everything from scratch ──────────
+  // Destroy any stale instances
   Object.values(detailChartInstances).forEach(c => { try { c.destroy(); } catch {} });
   detailChartInstances = {};
+  grid.innerHTML = '';
 
-  parsed.fields.forEach((field, i) => {
-    const nums = field.values.filter(v => v !== null);
-    if (!nums.length) return;
-    const label = (detailChannel.fieldLabels?.[i]) || field.name;
-    const canvasId = `detail-chart-${i}`;
-    const color = getChartColor(i);
-    grid.innerHTML += `
-      <div class="detail-chart-card">
-        <div class="detail-chart-header">
-          <h4>${escHtml(label)}</h4>
-          <span class="badge badge-purple">${nums.length} pts</span>
-        </div>
-        <canvas id="${canvasId}" height="180"></canvas>
+  const activeFields = parsed.fields.filter(f => f.values.some(v => v !== null));
+  if (!activeFields.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fas fa-chart-bar"></i></div><h3>No numeric data</h3><p>No valid numeric values found in this channel's feeds.</p></div>`;
+    return;
+  }
+
+  activeFields.forEach((field, i) => {
+    const label    = (detailChannel.fieldLabels?.[field.index - 1]) || `Field ${field.index}`;
+    const canvasId = `detail-chart-${field.index - 1}`;
+    const color    = getChartColor(i);
+
+    const card = document.createElement('div');
+    card.className = 'detail-chart-card';
+    card.innerHTML = `
+      <div class="detail-chart-header">
+        <h4>${escHtml(label)}</h4>
+        <span class="badge badge-purple">${field.values.filter(v => v !== null).length} pts</span>
+      </div>
+      <div style="position:relative; height:200px">
+        <canvas id="${canvasId}"></canvas>
       </div>`;
+    grid.appendChild(card);
 
     requestAnimationFrame(() => {
       const chart = createDetailChart(canvasId, parsed.labels, field.values, label, color, currentChartType);
       if (chart) detailChartInstances[canvasId] = chart;
     });
   });
-
-  if (!grid.innerHTML) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fas fa-chart-bar"></i></div><h3>No numeric data</h3><p>No valid numeric values found in this channel's feeds.</p></div>`;
-  }
 }
 
 // ── Range Buttons ─────────────────────────────────────────────
