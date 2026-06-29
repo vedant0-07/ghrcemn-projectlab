@@ -118,7 +118,10 @@
                   <label class="form-label">Read API Key <span class="required">*</span></label>
                   <input type="text" id="api-key" class="form-input" placeholder="e.g. XXXXXXXXXXXXXXXX" required autocomplete="off">
                   <div class="form-error-msg">API key is required</div>
-                  <div class="form-hint">Read API Key from ThingSpeak → Channel → API Keys tab</div>
+                  <div class="form-hint" style="background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.3);border-radius:6px;padding:8px 10px;margin-top:6px;color:var(--color-orange-light)">
+                    <i class="fas fa-exclamation-triangle" style="color:var(--color-orange)"></i>
+                    <strong>Use the READ API Key only</strong> — go to ThingSpeak → Your Channel → <strong>API Keys tab</strong> → copy key under <em>"Read API Keys"</em> section. Do NOT use the Write API Key.
+                  </div>
                 </div>
                 <div class="grid-2">
                   <div class="form-group">

@@ -150,7 +150,7 @@ function renderDetailCharts(parsed) {
       </div>`;
 
     requestAnimationFrame(() => {
-      const chart = createDetailChart(canvasId, parsed.labels, field.values, color, label, currentChartType);
+      const chart = createDetailChart(canvasId, parsed.labels, field.values, label, color, currentChartType);
       if (chart) detailChartInstances[canvasId] = chart;
     });
   });
