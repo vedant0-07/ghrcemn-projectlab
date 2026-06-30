@@ -44,7 +44,13 @@
     <a href="projects.html"  class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
     <a href="faculty.html"   class="nav-link"><i class="fas fa-user-tie"></i> Faculty</a>
     <a href="about.html"     class="nav-link"><i class="fas fa-info-circle"></i> About</a>
-    <div class="mobile-menu-cta"><a href="login.html" class="btn btn-primary">Login</a></div>
+    <a href="admin.html"     class="nav-link" id="mob-admin-link" style="display:none"><i class="fas fa-shield-alt"></i> Admin</a>
+    <div class="mobile-menu-cta">
+      <span id="mob-user-label" style="display:none; font-size:.85rem; color:var(--color-purple-light); font-weight:600; padding:4px 0"></span>
+      <a href="add-channel.html" id="mob-add-project" class="btn btn-accent btn-sm" style="display:none"><i class="fas fa-plus"></i> Add Project</a>
+      <button id="mob-logout-btn" class="btn btn-danger btn-sm" style="display:none" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      <a href="login.html" id="mob-login-btn" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </div>
   </div>
 
   <div class="page-wrapper">
@@ -68,7 +74,7 @@
 
           <div class="dashboard-header">
             <h2><i class="fas fa-broadcast-tower"></i> Project Channels</h2>
-            <a href="add-channel.html" class="btn btn-accent"><i class="fas fa-plus"></i> Add New Project</a>
+            <a href="add-channel.html" id="dash-add-btn" class="btn btn-accent" style="display:none"><i class="fas fa-plus"></i> Add New Project</a>
           </div>
 
           <div class="filter-bar">
@@ -81,7 +87,7 @@
             <div class="empty-icon"><i class="fas fa-satellite-dish"></i></div>
             <h3>No IoT Projects Yet</h3>
             <p>Add your first ThingSpeak channel to start monitoring live sensor data.</p>
-            <a href="login.html" class="btn btn-primary btn-lg"><i class="fas fa-sign-in-alt"></i> Login to Add Project</a>
+            <a href="login.html" id="empty-login-btn" class="btn btn-primary btn-lg"><i class="fas fa-sign-in-alt"></i> Login to Add Project</a>
           </div>
 
           <div id="channels-grid" class="channels-grid"></div>

@@ -93,30 +93,76 @@ function getDisplayName() {
   return 'User';
 }
 
-// ── Update Navbar UI based on Auth ─────────────────────────
+// ── Update Navbar UI based on Auth (desktop + mobile) ─────
 function updateNavbarAuth() {
-  const loginBtn   = document.getElementById('nav-login-btn');
-  const logoutBtn  = document.getElementById('nav-logout-btn');
-  const userLabel  = document.getElementById('nav-user-label');
-  const adminLink  = document.getElementById('nav-admin-link');
-  const addProjBtn = document.getElementById('nav-add-project');
+  const name = currentUser ? getDisplayName() : null;
+  const admin = isAdmin();
+
+  // ── Desktop elements ───────────────────────────────────────
+  const set = (id, show, text) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = show ? (el.tagName === 'SPAN' ? 'flex' : 'flex') : 'none';
+    if (text !== undefined) el.textContent = text;
+  };
 
   if (currentUser) {
-    if (loginBtn)  loginBtn.style.display  = 'none';
-    if (logoutBtn) logoutBtn.style.display = 'flex';
-    if (userLabel) {
-      // Show "Welcome, Name" — never shows full email
-      userLabel.textContent = 'Welcome, ' + getDisplayName();
-      userLabel.style.display = 'flex';
+    set('nav-login-btn',   false);
+    set('nav-logout-btn',  true);
+    set('nav-user-label',  true,  'Welcome, ' + name);
+    set('nav-admin-link',  admin);
+    set('nav-add-project', true);
+
+    // ── Mobile elements ──────────────────────────────────────
+    set('mob-login-btn',   false);
+    set('mob-logout-btn',  true);
+    set('mob-admin-link',  admin);
+    set('mob-add-project', true);
+
+    const mobLabel = document.getElementById('mob-user-label');
+    if (mobLabel) {
+      mobLabel.textContent = '👤 Welcome, ' + name;
+      mobLabel.style.display = 'block';
     }
-    if (adminLink)  adminLink.style.display  = isAdmin() ? 'flex' : 'none';
-    if (addProjBtn) addProjBtn.style.display = 'flex';
+
+    // Update dashboard empty-state button dynamically
+    const emptyLoginBtn = document.getElementById('empty-login-btn');
+    if (emptyLoginBtn) {
+      emptyLoginBtn.href = 'add-channel.html';
+      emptyLoginBtn.innerHTML = '<i class="fas fa-plus"></i> Add First Project';
+    }
+
+    // Show/hide "Add New Project" header button on dashboard
+    const dashAddBtn = document.getElementById('dash-add-btn');
+    if (dashAddBtn) dashAddBtn.style.display = 'flex';
+
+    // Show/hide "Clear All" (admin only)
+    const clearAllBtn = document.getElementById('btn-clear-all');
+    if (clearAllBtn) clearAllBtn.style.display = admin ? 'flex' : 'none';
+
   } else {
-    if (loginBtn)  loginBtn.style.display  = 'flex';
-    if (logoutBtn) logoutBtn.style.display = 'none';
-    if (userLabel) userLabel.style.display = 'none';
-    if (adminLink) adminLink.style.display = 'none';
-    if (addProjBtn) addProjBtn.style.display = 'none';
+    set('nav-login-btn',   true);
+    set('nav-logout-btn',  false);
+    set('nav-user-label',  false);
+    set('nav-admin-link',  false);
+    set('nav-add-project', false);
+
+    // Mobile
+    set('mob-login-btn',   true);
+    set('mob-logout-btn',  false);
+    set('mob-admin-link',  false);
+    set('mob-add-project', false);
+
+    const mobLabel = document.getElementById('mob-user-label');
+    if (mobLabel) mobLabel.style.display = 'none';
+
+    // Hide "Add New Project" for visitors
+    const dashAddBtn = document.getElementById('dash-add-btn');
+    if (dashAddBtn) dashAddBtn.style.display = 'none';
+
+    // Hide "Clear All" for visitors
+    const clearAllBtn = document.getElementById('btn-clear-all');
+    if (clearAllBtn) clearAllBtn.style.display = 'none';
   }
 }
 

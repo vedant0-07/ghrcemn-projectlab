@@ -47,7 +47,7 @@ function renderChannelCard(channel) {
       </div>
       <div class="channel-card-actions">
         <a href="channel-detail.html?id=${channel.id}" class="btn btn-primary btn-sm"><i class="fas fa-eye"></i> View</a>
-        <button class="btn btn-danger btn-sm btn-icon delete-btn" data-id="${channel.id}" title="Delete"><i class="fas fa-trash"></i></button>
+        ${(isAdmin() || channel.addedBy === currentUser?.uid) ? `<button class="btn btn-danger btn-sm btn-icon delete-btn" data-id="${channel.id}" title="Delete"><i class="fas fa-trash"></i></button>` : ''}
       </div>
     </div>`;
 
